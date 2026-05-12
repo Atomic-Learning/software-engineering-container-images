@@ -1,1 +1,21 @@
+<p>A container image is a read-only blueprint used to create containers. It includes the application code, runtime, system tools, libraries, and settings required for the software to run. Using images is usually much faster than assembling a container environment from scratch each time, because much of the required setup is already packaged and reusable.</p>
 
+<h2>Containers vs Images</h2>
+
+<p>If a container is a running instance, then an image is the packaged template it starts from. You can run multiple containers from the same image, and each one begins with the same baseline environment.</p>
+
+<p>A running container adds a writable layer on top of the image, so changes made inside a container do not automatically update the original image.</p>
+
+<h2>Base Images and Layers</h2>
+
+<p>Container images are built in layers, and one image can be built from another by adding new layers on top. This creates a chain of related images for different purposes. Compared with a collection of independent images, this is easier to maintain and update and, because unchanged layers are reused, rebuilding images and downloading updates is often much faster too.</p>
+
+<h2>Image Registries</h2>
+
+<p>Images are usually stored in registries, which are services for publishing and sharing images. Common examples include Docker Hub, GitHub Container Registry, Microsoft Container Registry (MCR), and private organisational registries.</p>
+
+<p>Registries make collaboration easier: teams can publish an image once, then pull the same image onto different machines for consistent results. Some registries contain public images that can be pulled by anyone.</p>
+
+<h2>Image Naming Conventions</h2>
+
+<p>Image names are usually written in a format like <code>registry/path/image:tag</code>, such as <code>mcr.microsoft.com/devcontainers/python:1-3.11-bullseye</code>. The <code>tag</code> is optional and often indicates a version or variant. If no tag is provided, tools often use the default tag <code>latest</code>, so many teams prefer explicit tags to make behaviour more predictable.</p>
